@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_sections_how_to_plans",
+  "info": {
+    "displayName": "How To Plan Section",
+    "icon": "clipboard-list",
+    "description": "Step by step planning guidance"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.step-item"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.cta"
+    }
+  }
+}

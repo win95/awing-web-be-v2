@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "otp_tokens",
+  "info": {
+    "singularName": "otp-token",
+    "pluralName": "otp-tokens",
+    "displayName": "OtpToken",
+    "description": "Short-lived tokens for OTP and magic links"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "identifier": {
+      "type": "string",
+      "required": true
+    },
+    "code": {
+      "type": "string"
+    },
+    "token": {
+      "type": "string",
+      "unique": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["otp", "magic_link"],
+      "default": "otp"
+    },
+    "purpose": {
+      "type": "enumeration",
+      "enum": ["lead_verification", "event_registration", "newsletter_double_opt_in"],
+      "default": "lead_verification"
+    },
+    "attempts": {
+      "type": "integer",
+      "default": 0
+    },
+    "max_attempts": {
+      "type": "integer",
+      "default": 5
+    },
+    "expires_at": {
+      "type": "datetime",
+      "required": true
+    },
+    "is_used": {
+      "type": "boolean",
+      "default": false
+    },
+    "used_at": {
+      "type": "datetime"
+    },
+    "metadata": {
+      "type": "json"
+    }
+  }
+}

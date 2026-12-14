@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_elements_stats",
+  "info": {
+    "displayName": "Stats",
+    "icon": "chart-bar",
+    "description": "Key statistics collection"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.stat-item"
+    }
+  }
+}

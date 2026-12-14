@@ -1,0 +1,97 @@
+{
+  "kind": "collectionType",
+  "collectionName": "solutions",
+  "info": {
+    "singularName": "solution",
+    "pluralName": "solutions",
+    "displayName": "Solution",
+    "description": "Business solutions"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "summary": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero",
+        "sections.opportunity",
+        "sections.solutions",
+        "sections.how-to-plan",
+        "sections.showcase",
+        "sections.lead-form",
+        "elements.stats",
+        "shared.media",
+        "shared.rich-text",
+        "shared.slider",
+        "shared.quote"
+      ],
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product",
+      "mappedBy": "solutions"
+    },
+    "case_studies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::case-study.case-study",
+      "inversedBy": "solutions"
+    },
+    "ad_formats": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::ad-format.ad-format",
+      "mappedBy": "solution"
+    },
+    "market": {
+      "type": "enumeration",
+      "enum": [
+        "vn",
+        "id",
+        "th",
+        "sg",
+        "global"
+      ],
+      "default": "vn"
+    }
+  }
+}

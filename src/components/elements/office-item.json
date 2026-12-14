@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_elements_office_items",
+  "info": {
+    "displayName": "Office Item",
+    "icon": "building"
+  },
+  "options": {},
+  "attributes": {
+    "city": {
+      "type": "string",
+      "required": true
+    },
+    "address": {
+      "type": "text",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "isHeadquarters": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

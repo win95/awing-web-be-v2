@@ -1,0 +1,61 @@
+{
+  "name": "aw-v-2-strapi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "seed:example": "node ./scripts/seed.js",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "yarn dlx @strapi/upgrade latest",
+    "upgrade:dry": "yarn dlx @strapi/upgrade latest --dry",
+    "db:up": "docker compose up -d strapiDB strapiAdminer meilisearch redis",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f strapiDB",
+    "db:backup": "bash ./scripts/backup.sh",
+    "db:restore": "bash ./scripts/restore.sh",
+    "search:reindex": "node ./scripts/reindex.js",
+    "k8s:validate": "node k8s/scripts/validate.js",
+    "k8s:deploy:staging": "./k8s/scripts/deploy-staging.sh",
+    "k8s:deploy:prod": "./k8s/scripts/deploy-production.sh",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:self": "node --test tests/self-test.test.js",
+    "test": "yarn test:unit && yarn test:self"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.23.0",
+    "@strapi/database": "5.64.0",
+    "@strapi/plugin-cloud": "5.64.0",
+    "@strapi/plugin-users-permissions": "5.64.0",
+    "@strapi/strapi": "5.64.0",
+    "fs-extra": "^10.0.0",
+    "ioredis": "^6.1.1",
+    "meilisearch": "^0.63.0",
+    "mime-types": "^2.1.27",
+    "pg": "^8.23.1",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "yarn": ">=1.22.0"
+  },
+  "packageManager": "yarn@1.22.22",
+  "strapi": {
+    "uuid": "842d1e73-6228-4b8f-89f4-95a8d0931701",
+    "installId": "48763082dccf2d813f8071a6b8882ff51fd7a0704b3cf2b1b70c042bcb6754e3"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_showcases",
+  "info": {
+    "displayName": "Showcase Section",
+    "icon": "images",
+    "description": "Product or creative showcase"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "gallery": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images", "videos"]
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.cta"
+    }
+  }
+}

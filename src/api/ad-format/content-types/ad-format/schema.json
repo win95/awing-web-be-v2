@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ad_formats",
+  "info": {
+    "singularName": "ad-format",
+    "pluralName": "ad-formats",
+    "displayName": "AdFormat",
+    "description": "Advertising formats and technical specs"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "specs": {
+      "type": "json"
+    },
+    "preview_media": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "solution": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::solution.solution",
+      "inversedBy": "ad_formats"
+    },
+    "market": {
+      "type": "enumeration",
+      "enum": [
+        "vn",
+        "id",
+        "th",
+        "sg",
+        "global"
+      ],
+      "default": "vn"
+    }
+  }
+}

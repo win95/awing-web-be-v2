@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_elements_step_items",
+  "info": {
+    "displayName": "Step Item",
+    "icon": "list-ol"
+  },
+  "options": {},
+  "attributes": {
+    "stepNumber": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

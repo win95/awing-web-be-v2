@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leads",
+  "info": {
+    "singularName": "lead",
+    "pluralName": "leads",
+    "displayName": "Lead",
+    "description": "Captured customer inquiries and form submissions"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "full_name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "company": {
+      "type": "string"
+    },
+    "job_title": {
+      "type": "string"
+    },
+    "message": {
+      "type": "text"
+    },
+    "form_type": {
+      "type": "enumeration",
+      "enum": ["contact", "consultation", "demo", "resource_download", "event"],
+      "default": "contact"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "verified", "contacted", "qualified", "unqualified", "synced_crm"],
+      "default": "new"
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "verified_at": {
+      "type": "datetime"
+    },
+    "source": {
+      "type": "string"
+    },
+    "utm": {
+      "type": "json"
+    },
+    "consent": {
+      "type": "json"
+    },
+    "crm_synced": {
+      "type": "boolean",
+      "default": false
+    },
+    "crm_id": {
+      "type": "string"
+    },
+    "crm_sync_error": {
+      "type": "text"
+    },
+    "market": {
+      "type": "enumeration",
+      "enum": ["vn", "id", "th", "sg", "global"],
+      "default": "vn"
+    }
+  }
+}

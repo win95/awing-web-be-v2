@@ -1,0 +1,85 @@
+{
+  "kind": "collectionType",
+  "collectionName": "partners",
+  "info": {
+    "singularName": "partner",
+    "pluralName": "partners",
+    "displayName": "Partner / Customer",
+    "description": "Partners, clients, and customer testimonials"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "partner",
+        "customer",
+        "agency"
+      ],
+      "default": "customer",
+      "required": true
+    },
+    "consent_flag": {
+      "type": "boolean",
+      "default": true
+    },
+    "testimonial": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "author_title": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "website": {
+      "type": "string"
+    },
+    "market": {
+      "type": "enumeration",
+      "enum": [
+        "vn",
+        "id",
+        "th",
+        "sg",
+        "global"
+      ],
+      "default": "vn"
+    }
+  }
+}

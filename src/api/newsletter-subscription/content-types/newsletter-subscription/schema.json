@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "newsletter_subscriptions",
+  "info": {
+    "singularName": "newsletter-subscription",
+    "pluralName": "newsletter-subscriptions",
+    "displayName": "NewsletterSubscription",
+    "description": "Newsletter subscribers with double opt-in"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "subscribed", "unsubscribed"],
+      "default": "pending"
+    },
+    "double_opt_in_token": {
+      "type": "string"
+    },
+    "confirmed_at": {
+      "type": "datetime"
+    },
+    "unsubscribed_at": {
+      "type": "datetime"
+    },
+    "market": {
+      "type": "enumeration",
+      "enum": ["vn", "id", "th", "sg", "global"],
+      "default": "vn"
+    },
+    "source": {
+      "type": "string"
+    }
+  }
+}

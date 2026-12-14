@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_opportunities",
+  "info": {
+    "displayName": "Opportunity Section",
+    "icon": "lightbulb"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.stats"
+    },
+    "keyPoints": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.feature-item"
+    }
+  }
+}
