@@ -39,6 +39,8 @@ RUN yarn config set network-timeout 600000 -g && \
     yarn cache clean
 
 COPY --from=build /opt/app/dist ./dist
+# tsconfig.json lets `strapi start` detect a TS project and load config from dist/
+COPY --from=build /opt/app/tsconfig.json ./tsconfig.json
 COPY --from=build /opt/app/public ./public
 COPY --from=build /opt/app/config ./config
 COPY --from=build /opt/app/src ./src
