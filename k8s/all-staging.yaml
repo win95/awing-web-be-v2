@@ -26,7 +26,7 @@
 #    sinh ngau nhien dai, khong dung gia tri trong .env.example.)
 # 2. Secret keo image `registry-dev-secret` phai co trong pmo-dev
 #    (secret o namespace khac khong dung duoc; copy/tao lai neu chua co).
-# 3. Jenkins build + push image pmo-web-be-v2:$BUILD_NUMBER.
+# 3. Jenkins build + push image pmo-web-be:$BUILD_NUMBER.
 # 4. DNS cms.awifi.vn -> ingress staging.
 # 5. kubectl apply -f k8s/all-staging.yaml
 # 6. Lan dau: mo https://cms.awifi.vn/admin dang ky tai khoan admin
@@ -316,7 +316,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: strapi
-          image: registry.awing.vn/awing-dev/pmo-web-be-v2:$BUILD_NUMBER
+          image: registry.awing.vn/awing-dev/pmo-web-be:$BUILD_NUMBER
           ports:
             - containerPort: 1337
           envFrom:
