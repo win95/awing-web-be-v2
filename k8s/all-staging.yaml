@@ -2,6 +2,20 @@
 # Mot file duy nhat cho deploy: kubectl apply -f k8s/all-staging.yaml
 # CI thay $BUILD_NUMBER bang so build Jenkins truoc khi apply.
 #
+# HA TANG DUNG CHUNG (khong con Postgres/Redis rieng cho Strapi):
+# - Postgres: node chung 172.30.0.52:5432 (cung node voi BE API), database
+#   rieng `strapi`, role `strapi`. Role va database NAY PHAI TON TAI tren node
+#   chung truoc khi apply (tao tay, vi du):
+#     CREATE ROLE strapi WITH LOGIN PASSWORD '<DATABASE_PASSWORD>';
+#     CREATE DATABASE strapi OWNER strapi ENCODING 'UTF8';
+#     \c strapi
+#     ALTER SCHEMA public OWNER TO strapi;
+#   pg_hba phai cho phep dai IP cua pod vao database `strapi`.
+# - Redis: redis-be (redis-be.pmo.svc.cluster.local:6379) dung chung voi BE
+#   API; BE dung DB index 0, Strapi dung DB index 1 (REDIS_DB=1). REDIS_PASSWORD
+#   trong strapi-secret = mat khau cua redis-be. Redis nay chay noeviction.
+# - Meilisearch va PVC uploads van rieng cua Strapi (trong file nay).
+#
 # GIA DINH CAN TRAN XAC NHAN:
 # - Ten image `registry.awing.vn/awing-dev/pmo-web-be` tran chot
 #   2026-12-15 — Jenkins job build/push image nay chua co.
@@ -11,7 +25,7 @@
 #
 # TRUOC KHI APPLY (thu tu):
 # 1. Tao secret `strapi-secret` trong pmo BANG TAY (file nay co y
-#    KHONG chua Secret doc de apply khong ghi de secret that):
+#    KHONG chua Secret doc de apply khong ghi de secret that). Van 9 key:
 #      kubectl -n pmo create secret generic strapi-secret \
 #        --from-literal=APP_KEYS='<key1>,<key2>' \
 #        --from-literal=API_TOKEN_SALT='...' \
@@ -23,19 +37,23 @@
 #        --from-literal=REDIS_PASSWORD='...' \
 #        --from-literal=MEILISEARCH_MASTER_KEY='...'
 #    (APP_KEYS: 2+ khoa ngau nhien cach nhau dau phay; cac khoa con lai
-#    sinh ngau nhien dai, khong dung gia tri trong .env.example.)
-# 2. Secret keo image `registry-dev-secret` phai co trong pmo
+#    sinh ngau nhien dai, khong dung gia tri trong .env.example.
+#    DATABASE_PASSWORD = mat khau role `strapi` tren Postgres chung;
+#    REDIS_PASSWORD = mat khau redis-be.)
+# 2. Role + database `strapi` da co tren Postgres chung (xem tren).
+# 3. Secret keo image `registry-dev-secret` phai co trong pmo
 #    (secret o namespace khac khong dung duoc; copy/tao lai neu chua co).
-# 3. Jenkins build + push image pmo-web-be:$BUILD_NUMBER.
-# 4. DNS cms.awifi.vn -> ingress staging.
-# 5. kubectl apply -f k8s/all-staging.yaml
-# 6. Lan dau: mo https://cms.awifi.vn/admin dang ky tai khoan admin
+# 4. Jenkins build + push image pmo-web-be:$BUILD_NUMBER.
+# 5. DNS cms.awifi.vn -> ingress staging.
+# 6. kubectl apply -f k8s/all-staging.yaml
+# 7. Lan dau: mo https://cms.awifi.vn/admin dang ky tai khoan admin
 #    Strapi dau tien; pod strapi boot lan dau cham (migration) la binh
 #    thuong, readiness da de initialDelay rong.
 #
 # ROLLBACK: apply lai ban yaml truoc / doi tag image ve build cu.
 # Xoa stack: kubectl -n pmo delete -f k8s/all-staging.yaml
-# (PVC du lieu KHONG bi xoa theo; muon xoa han phai xoa PVC rieng.)
+# (PVC du lieu KHONG bi xoa theo; muon xoa han phai xoa PVC rieng.
+# Database `strapi` va Redis index 1 nam tren node chung, khong bi xoa theo.)
 # Luu y: package.json co script k8s:* tro toi k8s/scripts/* chua ton tai
 # trong repo — deploy bang file nay, khong dung cac script do.
 apiVersion: v1
@@ -53,156 +71,16 @@ data:
   HOST: 0.0.0.0
   PORT: "1337"
   DATABASE_CLIENT: postgres
-  DATABASE_HOST: strapi-db
+  # Postgres + Redis DUNG CHUNG (node chung, moi app 1 database / 1 DB index).
+  DATABASE_HOST: 172.30.0.52
   DATABASE_PORT: "5432"
   DATABASE_NAME: strapi
   DATABASE_USERNAME: strapi
   DATABASE_SSL: "false"
-  REDIS_HOST: strapi-redis
+  REDIS_HOST: redis-be.pmo.svc.cluster.local
   REDIS_PORT: "6379"
+  REDIS_DB: "1"
   MEILISEARCH_HOST: http://strapi-meilisearch:7700
----
-apiVersion: apps/v1
-kind: StatefulSet
-metadata:
-  name: strapi-db
-  namespace: pmo
-spec:
-  serviceName: strapi-db
-  replicas: 1
-  selector:
-    matchLabels:
-      app: strapi-db
-  template:
-    metadata:
-      labels:
-        app: strapi-db
-    spec:
-      containers:
-        - name: postgres
-          image: postgres:14.5-alpine
-          ports:
-            - containerPort: 5432
-          env:
-            - name: POSTGRES_USER
-              value: strapi
-            - name: POSTGRES_DB
-              value: strapi
-            - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: strapi-secret
-                  key: DATABASE_PASSWORD
-            - name: PGDATA
-              value: /var/lib/postgresql/data/pgdata
-          readinessProbe:
-            exec:
-              command: ["pg_isready", "-U", "strapi"]
-            initialDelaySeconds: 5
-            periodSeconds: 5
-          resources:
-            requests:
-              cpu: 250m
-              memory: 512Mi
-            limits:
-              cpu: 500m
-              memory: 1Gi
-          volumeMounts:
-            - name: data
-              mountPath: /var/lib/postgresql/data
-  volumeClaimTemplates:
-    - metadata:
-        name: data
-      spec:
-        accessModes: ["ReadWriteOnce"]
-        storageClassName: csi-cephfs-sc
-        resources:
-          requests:
-            storage: 10Gi
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: strapi-db
-  namespace: pmo
-spec:
-  clusterIP: None
-  selector:
-    app: strapi-db
-  ports:
-    - port: 5432
-      targetPort: 5432
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: strapi-redis
-  namespace: pmo
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: strapi-redis
-  template:
-    metadata:
-      labels:
-        app: strapi-redis
-    spec:
-      containers:
-        - name: redis
-          image: redis:7-alpine
-          args: ["--appendonly", "yes", "--requirepass", "$(REDIS_PASSWORD)"]
-          ports:
-            - containerPort: 6379
-          env:
-            - name: REDIS_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: strapi-secret
-                  key: REDIS_PASSWORD
-          readinessProbe:
-            tcpSocket:
-              port: 6379
-            initialDelaySeconds: 3
-            periodSeconds: 5
-          resources:
-            requests:
-              cpu: 100m
-              memory: 256Mi
-            limits:
-              cpu: 250m
-              memory: 512Mi
-          volumeMounts:
-            - name: data
-              mountPath: /data
-      volumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: strapi-redis-data
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: strapi-redis-data
-  namespace: pmo
-spec:
-  accessModes: ["ReadWriteOnce"]
-  storageClassName: csi-cephfs-sc
-  resources:
-    requests:
-      storage: 2Gi
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: strapi-redis
-  namespace: pmo
-spec:
-  selector:
-    app: strapi-redis
-  ports:
-    - port: 6379
-      targetPort: 6379
 ---
 apiVersion: apps/v1
 kind: Deployment
