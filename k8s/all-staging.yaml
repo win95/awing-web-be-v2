@@ -3,8 +3,8 @@
 # CI thay $BUILD_NUMBER bang so build Jenkins truoc khi apply.
 #
 # GIA DINH CAN TRAN XAC NHAN:
-# - Ten image `registry.awing.vn/awing-dev/pmo-web-be-v2` la ten GIA DINH
-#   (theo mau pmo-web-fe-v2) — Jenkins job build/push image nay chua co.
+# - Ten image `registry.awing.vn/awing-dev/pmo-web-be` tran chot
+#   2026-12-15 — Jenkins job build/push image nay chua co.
 # - Host `cms.awifi.vn` la host GIA DINH theo stack cu — can DNS tro ve
 #   ingress staging; neu host nay dang phuc vu Strapi cu thi apply se
 #   tranh Ingress, xu ly nhu FE: xoa Ingress cu truoc khi apply.
