@@ -1,4 +1,4 @@
-# awing-web-be-v2 (Strapi CMS) — STAGING, namespace `pmo-dev`.
+# awing-web-be-v2 (Strapi CMS) — STAGING, namespace `pmo`.
 # Mot file duy nhat cho deploy: kubectl apply -f k8s/all-staging.yaml
 # CI thay $BUILD_NUMBER bang so build Jenkins truoc khi apply.
 #
@@ -10,9 +10,9 @@
 #   tranh Ingress, xu ly nhu FE: xoa Ingress cu truoc khi apply.
 #
 # TRUOC KHI APPLY (thu tu):
-# 1. Tao secret `strapi-secret` trong pmo-dev BANG TAY (file nay co y
+# 1. Tao secret `strapi-secret` trong pmo BANG TAY (file nay co y
 #    KHONG chua Secret doc de apply khong ghi de secret that):
-#      kubectl -n pmo-dev create secret generic strapi-secret \
+#      kubectl -n pmo create secret generic strapi-secret \
 #        --from-literal=APP_KEYS='<key1>,<key2>' \
 #        --from-literal=API_TOKEN_SALT='...' \
 #        --from-literal=ADMIN_JWT_SECRET='...' \
@@ -24,7 +24,7 @@
 #        --from-literal=MEILISEARCH_MASTER_KEY='...'
 #    (APP_KEYS: 2+ khoa ngau nhien cach nhau dau phay; cac khoa con lai
 #    sinh ngau nhien dai, khong dung gia tri trong .env.example.)
-# 2. Secret keo image `registry-dev-secret` phai co trong pmo-dev
+# 2. Secret keo image `registry-dev-secret` phai co trong pmo
 #    (secret o namespace khac khong dung duoc; copy/tao lai neu chua co).
 # 3. Jenkins build + push image pmo-web-be:$BUILD_NUMBER.
 # 4. DNS cms.awifi.vn -> ingress staging.
@@ -34,20 +34,20 @@
 #    thuong, readiness da de initialDelay rong.
 #
 # ROLLBACK: apply lai ban yaml truoc / doi tag image ve build cu.
-# Xoa stack: kubectl -n pmo-dev delete -f k8s/all-staging.yaml
+# Xoa stack: kubectl -n pmo delete -f k8s/all-staging.yaml
 # (PVC du lieu KHONG bi xoa theo; muon xoa han phai xoa PVC rieng.)
 # Luu y: package.json co script k8s:* tro toi k8s/scripts/* chua ton tai
 # trong repo — deploy bang file nay, khong dung cac script do.
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: pmo-dev
+  name: pmo
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: strapi-config
-  namespace: pmo-dev
+  namespace: pmo
 data:
   NODE_ENV: production
   HOST: 0.0.0.0
@@ -66,7 +66,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: strapi-db
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   serviceName: strapi-db
   replicas: 1
@@ -124,7 +124,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: strapi-db
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   clusterIP: None
   selector:
@@ -137,7 +137,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: strapi-redis
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   replicas: 1
   selector:
@@ -184,7 +184,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: strapi-redis-data
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   accessModes: ["ReadWriteOnce"]
   storageClassName: csi-cephfs-sc
@@ -196,7 +196,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: strapi-redis
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   selector:
     app: strapi-redis
@@ -208,7 +208,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: strapi-meilisearch
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   replicas: 1
   selector:
@@ -259,7 +259,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: strapi-meilisearch-data
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   accessModes: ["ReadWriteOnce"]
   storageClassName: csi-cephfs-sc
@@ -271,7 +271,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: strapi-meilisearch
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   selector:
     app: strapi-meilisearch
@@ -283,7 +283,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: strapi-uploads
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   accessModes: ["ReadWriteOnce"]
   storageClassName: csi-cephfs-sc
@@ -295,7 +295,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: strapi
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   replicas: 1
   strategy:
@@ -355,7 +355,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: strapi
-  namespace: pmo-dev
+  namespace: pmo
 spec:
   selector:
     app: strapi
@@ -367,7 +367,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: strapi
-  namespace: pmo-dev
+  namespace: pmo
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
