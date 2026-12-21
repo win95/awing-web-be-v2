@@ -25,6 +25,7 @@
     "k8s:deploy:prod": "./k8s/scripts/deploy-production.sh",
     "test:unit": "node --test tests/unit/*.test.js",
     "test:self": "node --test tests/self-test.test.js",
+    "test:load": "node tests/load/run-load-test.js",
     "test": "yarn test:unit && yarn test:self"
   },
   "dependencies": {
@@ -33,10 +34,10 @@
     "@strapi/plugin-cloud": "5.64.0",
     "@strapi/plugin-users-permissions": "5.64.0",
     "@strapi/strapi": "5.64.0",
-    "fs-extra": "^10.0.0",
+    "fs-extra": "^11.4.1",
     "ioredis": "^6.1.1",
     "meilisearch": "^0.63.0",
-    "mime-types": "^2.1.27",
+    "mime-types": "^3.0.2",
     "pg": "^8.23.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
@@ -44,10 +45,10 @@
     "styled-components": "^6.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22",
+    "@types/node": "^26",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "typescript": "^5"
+    "typescript": "^7"
   },
   "engines": {
     "node": ">=22.0.0 <=26.x.x",
