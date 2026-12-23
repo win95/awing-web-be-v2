@@ -35,7 +35,8 @@
 #        --from-literal=ENCRYPTION_KEY='...' \
 #        --from-literal=DATABASE_PASSWORD='...' \
 #        --from-literal=REDIS_PASSWORD='...' \
-#        --from-literal=MEILISEARCH_MASTER_KEY='...'
+#        --from-literal=MEILISEARCH_MASTER_KEY='...' \
+#        --from-literal=NEXT_REVALIDATE_SECRET='...'
 #    (APP_KEYS: 2+ khoa ngau nhien cach nhau dau phay; cac khoa con lai
 #    sinh ngau nhien dai, khong dung gia tri trong .env.example.
 #    DATABASE_PASSWORD = mat khau role `strapi` tren Postgres chung;
@@ -81,6 +82,10 @@ data:
   REDIS_PORT: "6379"
   REDIS_DB: "1"
   MEILISEARCH_HOST: http://strapi-meilisearch:7700
+  # Revalidate FE qua service noi bo cung namespace pmo (khong di public).
+  # NEXT_REVALIDATE_SECRET dat trong strapi-secret, phai khop
+  # REVALIDATE_SECRET_TOKEN/NEXT_REVALIDATE_SECRET ben FE.
+  NEXT_REVALIDATE_URL: http://awing-web-fe:3000/api/revalidate
 ---
 apiVersion: apps/v1
 kind: Deployment
